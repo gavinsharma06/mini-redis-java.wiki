@@ -64,4 +64,4 @@ There is an `EXPIRE` command but no `TTL` query command, millisecond expiration 
 
 ## Implementation references
 
-[Store and expiration helper](https://github.com/gavinsharma06/mini-redis-java/blob/b5a80569b542afe02d4991db10bea39bfd49a6a1/src/main/java/dev/miniredis/MiniRedisStore.java) · [TTL regression tests](https://github.com/gavinsharma06/mini-redis-java/blob/b5a80569b542afe02d4991db10bea39bfd49a6a1/src/test/java/dev/miniredis/MiniRedisStoreTest.java) · [MutableClock](https://github.com/gavinsharma06/mini-redis-java/blob/b5a80569b542afe02d4991db10bea39bfd49a6a1/src/test/java/dev/miniredis/MutableClock.java)
+[Store and expiration helper](https://github.com/gavinsharma06/mini-redis-java/blob/b41b099a4bfd17d531be4bd31c35282e70c36097/src/main/java/dev/miniredis/MiniRedisStore.java) · [TTL regression tests](https://github.com/gavinsharma06/mini-redis-java/blob/b41b099a4bfd17d531be4bd31c35282e70c36097/src/test/java/dev/miniredis/MiniRedisStoreTest.java) · [MutableClock](https://github.com/gavinsharma06/mini-redis-java/blob/b41b099a4bfd17d531be4bd31c35282e70c36097/src/test/java/dev/miniredis/MutableClock.java)

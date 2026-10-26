@@ -4,7 +4,7 @@
 
 ## Verification baseline
 
-At the documented baseline, test source contains 69 `@Test` methods. Existing local Surefire XML reports dated October 20, 2026 record **69 tests, zero failures, zero errors, and zero skipped**. Those reports were inspected for this documentation work; the suite was not rerun. They are local evidence, not an independent assertion of the latest GitHub Actions result.
+At the documented baseline, test source contains 95 `@Test` methods. Existing local Surefire XML reports dated October 25, 2026 record **95 tests, zero failures, zero errors, and zero skipped**. Those reports were inspected for this documentation work; the suite was not rerun. They are local evidence, not an independent assertion of the latest GitHub Actions result.
 
 | Suite | Tests | Main evidence |
 | --- | ---: | --- |
@@ -12,7 +12,8 @@ At the documented baseline, test source contains 69 `@Test` methods. Existing lo
 | `CommandDispatcherTest` | 23 | Typed command results, arity checks, unknown commands, case-insensitive command names, numeric error translation |
 | `CommandResultTest` | 2 | Status and string payload access |
 | `RespSerializerTest` | 14 | Exact response bytes, UTF-8 length, empty/null distinction, embedded CRLF, rejected simple-response line breaks, unsupported/null input |
-| **Total** | **69** | Unit behavior across the existing command pipeline |
+| `RespRequestParserTest` | 26 | Request shapes, empty/multiline/multibyte payloads, consecutive commands, clean EOF, malformed framing/numeric headers, resource limits, invalid UTF-8 |
+| **Total** | **95** | Unit behavior across the existing command pipeline |
 
 ## Deterministic time
 
@@ -33,7 +34,7 @@ GitHub Actions is configured on pushes to `main` and pull requests targeting `ma
 
 ## What the evidence does not establish
 
-There are no parser, network/client integration, concurrent-access, recovery, durability, or performance tests because those capabilities do not exist. No coverage percentage or benchmark result is recorded here. The current configuration does not define a dedicated formatter, static-analysis gate, or security scanner.
+Parser tests use in-memory streams; there is no automated parser → dispatcher → serializer integration test or live client/network test. Concurrent-access, recovery, durability and performance tests are also absent. Parsing tests cover oversized-limit rejection; they do not establish acceptance at every exact limit, all short-read stream behaviors, or connection-level resource safety. No coverage percentage or benchmark result is recorded here. The current configuration does not define a dedicated formatter, static-analysis gate, or security scanner.
 
 Passing unit tests support the stated contracts; they do not demonstrate full Redis compatibility or production readiness.
 
@@ -43,4 +44,4 @@ After a behavior change, record the relevant suite and actual run outcome, then 
 
 ## Implementation references
 
-[Test sources](https://github.com/gavinsharma06/mini-redis-java/tree/b5a80569b542afe02d4991db10bea39bfd49a6a1/src/test/java/dev/miniredis) · [Maven configuration](https://github.com/gavinsharma06/mini-redis-java/blob/b5a80569b542afe02d4991db10bea39bfd49a6a1/pom.xml) · [CI workflow](https://github.com/gavinsharma06/mini-redis-java/blob/b5a80569b542afe02d4991db10bea39bfd49a6a1/.github/workflows/maven.yml)
+[Test sources](https://github.com/gavinsharma06/mini-redis-java/tree/b41b099a4bfd17d531be4bd31c35282e70c36097/src/test/java/dev/miniredis) · [Maven configuration](https://github.com/gavinsharma06/mini-redis-java/blob/b41b099a4bfd17d531be4bd31c35282e70c36097/pom.xml) · [CI workflow](https://github.com/gavinsharma06/mini-redis-java/blob/b41b099a4bfd17d531be4bd31c35282e70c36097/.github/workflows/maven.yml)
